@@ -24,9 +24,10 @@ export function parseSongCsv(csv: string, onSkip?: (line: number, reason: string
     return [
       {
         id: youtubeId,
-        title: cell('title') || youtubeId,
+        title: cell('title') || cell('name') || youtubeId,
         artist: cell('artist'),
         album: cell('album'),
+        year: cell('year'),
         youtubeId,
       },
     ];
