@@ -13,10 +13,22 @@ import { ViberatoRowActionDirective } from '../../directives/playback/row-action
     <thead>
       <tr>
         @for (column of columns(); track column.label) {
-          <th scope="col">{{ column.label }}</th>
+          <th scope="col">
+            @if (headerTemplate(); as header) {
+              <ng-container *ngTemplateOutlet="header; context: { $implicit: column.label }" />
+            } @else {
+              {{ column.label }}
+            }
+          </th>
         }
         @if (rowTemplate()) {
-          <th scope="col">{{ rowTemplateLabel() }}</th>
+          <th scope="col">
+            @if (headerTemplate(); as header) {
+              <ng-container *ngTemplateOutlet="header; context: { $implicit: rowTemplateLabel() }" />
+            } @else {
+              {{ rowTemplateLabel() }}
+            }
+          </th>
         }
       </tr>
     </thead>
@@ -32,7 +44,13 @@ import { ViberatoRowActionDirective } from '../../directives/playback/row-action
           (keydown.space)="press(row, $event)"
         >
           @for (column of columns(); track column.label) {
-            <td>{{ column.value(row) }}</td>
+            <td>
+              @if (cellTemplates()[column.label]; as cell) {
+                <ng-container *ngTemplateOutlet="cell; context: { $implicit: column.value(row), row: row }" />
+              } @else {
+                {{ column.value(row) }}
+              }
+            </td>
           }
           @if (rowTemplate(); as template) {
             <td>
@@ -59,6 +77,10 @@ export class ViberatoGenericTableComponent<T = unknown> {
   readonly columns = input<readonly GenericTableColumn<T>[]>([]);
   readonly rowTemplate = input<TemplateRef<{ $implicit: T }> | null>(null);
   readonly rowTemplateLabel = input('Actions');
+  /** Custom header content. Receives the header label. */
+  readonly headerTemplate = input<TemplateRef<{ $implicit: string }> | null>(null);
+  /** Custom cell content, keyed by column label. */
+  readonly cellTemplates = input<Readonly<Record<string, TemplateRef<{ $implicit: unknown; row: T }>>>>({});
   readonly emptyMessage = input('No data found.');
   readonly trackBy = input<string | ((row: T, index: number) => unknown)>('id');
 

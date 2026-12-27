@@ -14,6 +14,7 @@ export * from './lib/directives/playback/playback.directives';
 export * from './lib/directives/library/library.directives';
 export * from './lib/directives/ui/ui.directives';
 export * from './lib/ui/components/button.component';
+export * from './lib/ui/components/play-pause-toggle-button.component';
 export * from './lib/ui/components/panels.component';
 export * from './lib/ui/components/bars.component';
 export * from './lib/ui/components/youtube-frame.component';
